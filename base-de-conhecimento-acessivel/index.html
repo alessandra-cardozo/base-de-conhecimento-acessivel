@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de Conhecimento sobre Acessibilidade</title>
+    <!-- Carregamento do Tailwind CSS para estilos responsivos e modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de Cores Mais Vibrante e Customização */
+        :root {
+            --color-primary: #1d4ed8; /* Azul Real Forte */
+            --color-secondary: #059669; /* Verde Esmeralda */
+            --color-background: #f0f9ff; /* Azul Claro Suave */
+            --color-text: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+
+        /* Estilos para o Cabeçalho (gradiente) */
+        .header-bg {
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); /* Azul Gradiente */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Estilos do Accordion */
+        .accordion-header {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .accordion-header-button {
+            cursor: pointer;
+            flex-grow: 1; 
+            text-align: left;
+            padding-right: 1rem;
+        }
+
+        .accordion-header-button:hover {
+            background-color: #1e3a8a; /* Azul Escuro no Hover */
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+            border-bottom: 5px solid #f59e0b; /* Borda Inferior Amarela de Destaque */
+        }
+
+        .accordion-content.open {
+            max-height: 1000px; /* Suficiente para qualquer conteúdo */
+            padding: 1.5rem;
+        }
+
+        /* Estilo para o botão de TTS */
+        .tts-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .tts-button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .tts-button-bg {
+            background-color: var(--color-secondary); /* Verde Esmeralda */
+        }
+        .tts-button-bg:hover:not(:disabled) {
+            background-color: #047857; /* Verde Esmeralda mais escuro */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho Vibrante e Responsivo (Gradiente) -->
+    <header class="header-bg p-6 md:p-10">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                <span class="text-yellow-300">Acessibilidade</span> Total
+            </h1>
+            <p class="text-blue-200 mt-2 text-lg md:text-xl">Base de Conhecimento: Direitos, Tecnologias e Inclusão.</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal - Sanfona de Conhecimento -->
+    <main class="max-w-6xl mx-auto p-4 md:p-8 flex-grow">
+        <section class="space-y-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center text-blue-700 mb-8 border-b-4 border-emerald-500 pb-3">4 Pilares Fundamentais da Inclusão</h2>
+
+            <!-- Item 1: Deficiência Visual -->
+            <div class="rounded-xl shadow-2xl bg-white overflow-hidden border border-gray-100">
+                <div class="accordion-header w-full flex items-stretch bg-blue-700 text-white rounded-t-xl">
+                    <button class="accordion-header-button flex justify-between items-center p-5 font-bold text-lg md:text-xl"
+                            aria-expanded="false" aria-controls="content-1" id="header-1" data-section-title="Acessibilidade Visual: web, leitor de tela e Braile">
+                        <span>1. Deficiência Visual e Baixa Visão</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300 ml-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <button class="tts-button flex items-center justify-center px-4 md:px-6 tts-button-bg text-white hover:bg-emerald-600 disabled:opacity-50" data-target-id="content-1" aria-label="Ouvir Seção 1">
+                        <span class="tts-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.899a9 9 0 010 12.728M5.586 15H3a1 1 0 01-1-1v-4a1 1 0 011-1h2.586l4.707-4.707A1 1 0 0112 4v16a1 1 0 01-1.707.707L5.586 15z"></path></svg></span>
+                        <span class="tts-text hidden sm:inline ml-2 text-sm font-semibold">Ouvir Seção</span>
+                    </button>
+                </div>
+                <div id="content-1" class="accordion-content bg-gray-50 text-gray-700" role="region" aria-labelledby="header-1">
+                    <h3 class="font-bold text-xl mb-3 text-blue-800 border-b pb-1">Recursos Digitais e Físicos Essenciais</h3>
+                    <p class="mb-3">A acessibilidade visual é crucial na web, onde leitores de tela dependem de boas práticas de código. Fisicamente, o Braile e o piso tátil são vitais.</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="hover:text-emerald-600 transition"><strong>Texto Alternativo (Alt Text):</strong> Deve ser fornecido para *todas* as imagens que carregam informação, descrevendo-as de forma concisa.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>WCAG (Web Content Accessibility Guidelines):</strong> Conjunto de diretrizes internacionais que estabelece critérios de sucesso para conteúdo web.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Piso Tátil:</strong> Usado em ambientes urbanos e internos, o piso de alerta indica perigo (mudança de nível, topo de escadas) e o direcional orienta o caminho.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Contraste de Cores:</strong> A relação de contraste mínima entre texto e fundo deve ser 4.5:1 (nível AA do WCAG) para legibilidade.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 2: Deficiência Física -->
+            <div class="rounded-xl shadow-2xl bg-white overflow-hidden border border-gray-100">
+                <div class="accordion-header w-full flex items-stretch bg-blue-700 text-white">
+                    <button class="accordion-header-button flex justify-between items-center p-5 font-bold text-lg md:text-xl"
+                            aria-expanded="false" aria-controls="content-2" id="header-2" data-section-title="Acessibilidade Física: NBR 9050 e Design Universal">
+                        <span>2. Deficiência Física e Mobilidade Reduzida</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300 ml-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <button class="tts-button flex items-center justify-center px-4 md:px-6 tts-button-bg text-white hover:bg-emerald-600 disabled:opacity-50" data-target-id="content-2" aria-label="Ouvir Seção 2">
+                        <span class="tts-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.899a9 9 0 010 12.728M5.586 15H3a1 1 0 01-1-1v-4a1 1 0 011-1h2.586l4.707-4.707A1 1 0 0112 4v16a1 1 0 01-1.707.707L5.586 15z"></path></svg></span>
+                        <span class="tts-text hidden sm:inline ml-2 text-sm font-semibold">Ouvir Seção</span>
+                    </button>
+                </div>
+                <div id="content-2" class="accordion-content bg-gray-50 text-gray-700" role="region" aria-labelledby="header-2">
+                    <h3 class="font-bold text-xl mb-3 text-blue-800 border-b pb-1">Design Arquitetônico e Ergonômico</h3>
+                    <p class="mb-3">Esta categoria abrange as adaptações necessárias em espaços físicos e interfaces para garantir a autonomia de quem usa cadeira de rodas, muletas ou tem mobilidade limitada.</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="hover:text-emerald-600 transition"><strong>NBR 9050:</strong> A norma técnica brasileira que dita as condições de acessibilidade em edificações e mobiliário urbano.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Rampas:</strong> Devem ter inclinação e corrimãos duplos obrigatórios. A inclinação máxima permitida para rampas longas é de 8,33%.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Barras de Apoio:</strong> Essenciais em banheiros adaptados, devem suportar carga e ser instaladas na altura e posição corretas (horizontal e vertical).</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Navegação por Teclado (Digital):</strong> Usuários que não podem usar o mouse dependem totalmente da navegação com Tab e Enter. Garanta que todos os elementos interativos sejam focáveis.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 3: Deficiência Auditiva -->
+            <div class="rounded-xl shadow-2xl bg-white overflow-hidden border border-gray-100">
+                <div class="accordion-header w-full flex items-stretch bg-blue-700 text-white">
+                    <button class="accordion-header-button flex justify-between items-center p-5 font-bold text-lg md:text-xl"
+                            aria-expanded="false" aria-controls="content-3" id="header-3" data-section-title="Acessibilidade Auditiva: LIBRAS, Legendas e Alertas Visuais">
+                        <span>3. Deficiência Auditiva e Surdez</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300 ml-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <button class="tts-button flex items-center justify-center px-4 md:px-6 tts-button-bg text-white hover:bg-emerald-600 disabled:opacity-50" data-target-id="content-3" aria-label="Ouvir Seção 3">
+                        <span class="tts-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.899a9 9 0 010 12.728M5.586 15H3a1 1 0 01-1-1v-4a1 1 0 011-1h2.586l4.707-4.707A1 1 0 0112 4v16a1 1 0 01-1.707.707L5.586 15z"></path></svg></span>
+                        <span class="tts-text hidden sm:inline ml-2 text-sm font-semibold">Ouvir Seção</span>
+                    </button>
+                </div>
+                <div id="content-3" class="accordion-content bg-gray-50 text-gray-700" role="region" aria-labelledby="header-3">
+                    <h3 class="font-bold text-xl mb-3 text-blue-800 border-b pb-1">Soluções Visuais para Comunicação</h3>
+                    <p class="mb-3">A principal forma de garantir a inclusão auditiva é através da comunicação visual, substituindo ou complementando o áudio com texto ou sinais.</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="hover:text-emerald-600 transition"><strong>Legendas (Subtitles):</strong> Devem ser sincronizadas e cobrir todo o conteúdo falado, incluindo informações não-verbais relevantes (ex: [música dramática]).</li>
+                        <li class="hover:text-emerald-600 transition"><strong>LIBRAS (Língua Brasileira de Sinais):</strong> A presença de intérpretes em janelas de vídeo em eventos e conteúdos é um requisito legal em muitos contextos.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Alarme Visuais:</strong> Em prédios públicos e de trabalho, os alarmes de incêndio devem incluir luzes estroboscópicas intermitentes além do som.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Transcrições:</strong> Fornecer a versão textual completa de podcasts ou vídeos é uma excelente prática.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Item 4: Deficiência Intelectual/Cognitiva -->
+            <div class="rounded-xl shadow-2xl bg-white overflow-hidden border border-gray-100">
+                <div class="accordion-header w-full flex items-stretch bg-blue-700 text-white rounded-b-xl">
+                    <button class="accordion-header-button flex justify-between items-center p-5 font-bold text-lg md:text-xl"
+                            aria-expanded="false" aria-controls="content-4" id="header-4" data-section-title="Acessibilidade Cognitiva: Linguagem Simples e Interfaces Claras">
+                        <span>4. Deficiência Intelectual e Cognitiva</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300 ml-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <button class="tts-button flex items-center justify-center px-4 md:px-6 tts-button-bg text-white hover:bg-emerald-600 disabled:opacity-50" data-target-id="content-4" aria-label="Ouvir Seção 4">
+                        <span class="tts-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.899a9 9 0 010 12.728M5.586 15H3a1 1 0 01-1-1v-4a1 1 0 011-1h2.586l4.707-4.707A1 1 0 0112 4v16a1 1 0 01-1.707.707L5.586 15z"></path></svg></span>
+                        <span class="tts-text hidden sm:inline ml-2 text-sm font-semibold">Ouvir Seção</span>
+                    </button>
+                </div>
+                <div id="content-4" class="accordion-content bg-gray-50 text-gray-700 rounded-b-xl" role="region" aria-labelledby="header-4">
+                    <h3 class="font-bold text-xl mb-3 text-blue-800 border-b pb-1">Clareza e Previsibilidade na Informação</h3>
+                    <p class="mb-3">A acessibilidade cognitiva foca em reduzir a carga mental e garantir que o conteúdo seja fácil de entender, memorizar e usar.</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="hover:text-emerald-600 transition"><strong>Linguagem Simples:</strong> Uso de vocabulário comum, frases curtas, parágrafos concisos e estruturas de frases na ordem direta.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Instruções Sequenciais:</strong> Dividir tarefas complexas em passos numerados e claros, com feedback visual a cada etapa concluída.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Design Previsível:</strong> Manter a consistência na navegação, nos ícones e no layout da interface. Não use elementos que se comportam de forma inesperada.</li>
+                        <li class="hover:text-emerald-600 transition"><strong>Tempo de Resposta:</strong> Permitir tempo suficiente para que o usuário leia e interaja com o conteúdo antes que ele expire.</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- Rodapé com Links Pessoais e Design Acessível -->
+    <footer class="bg-gray-900 text-white p-6 mt-8 shadow-inner">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-center space-y-4 md:space-y-0">
+            <p class="text-sm md:text-base text-gray-300">© 2025 Base de Conhecimento Acessível. Desenvolvido com foco em Design Universal.</p>
+            <div class="flex space-x-4">
+                <a href="https://www.linkedin.com/in/alessandra-cardozo-dos-santos-pcd-634529158" target="_blank" class="text-yellow-400 hover:text-yellow-200 transition duration-300 font-medium rounded-full p-2 bg-gray-700" aria-label="Meu perfil no LinkedIn">
+                    <!-- Icone SVG simples do LinkedIn -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.366-4-3.266-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://github.com/alessandra-cardozo" target="_blank" class="text-yellow-400 hover:text-yellow-200 transition duration-300 font-medium rounded-full p-2 bg-gray-700" aria-label="Meu repositório no GitHub">
+                    <!-- Icone SVG simples do GitHub -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.111.82-.26.82-.577 0-.28-.01-1.017-.015-2.003-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.332-1.758-1.332-1.758-1.087-.745.084-.73.084-.73 1.205.084 1.838 1.238 1.838 1.238 1.07 1.834 2.809 1.306 3.494.997.108-.775.419-1.306.762-1.606-2.665-.304-5.464-1.334-5.464-5.93 0-1.309.467-2.375 1.237-3.224-.124-.303-.536-1.523.117-3.176 0 0 1.008-.323 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.003.404 2.293-1.553 3.3-1.23 3.3-1.23.653 1.653.24 2.873.117 3.176.77.849 1.237 1.915 1.237 3.224 0 4.609-2.802 5.621-5.474 5.922.43.37.817 1.12.817 2.247 0 1.606-.014 2.899-.014 3.287 0 .319.215.694.827.577C20.565 21.8 24 17.306 24 12c0-6.627-5.373-12-12-12z" clip-rule="evenodd"/></svg>
+                </a>
+            </div>
+        </div>
+        <p class="text-xs text-gray-500 text-center mt-3">Este projeto prioriza contraste de cores elevado e navegação por teclado (Tab) para máxima inclusão.</p>
+    </footer>
+
+    <!-- Script JavaScript para funcionalidade Sanfona (Accordion) e TTS (Text-to-Speech) -->
+    <script>
+        // O Web Speech API é a solução mais robusta para leitura em navegadores.
+
+        let ptBRVoice = null;
+        let synthesis = window.speechSynthesis;
+
+        /** * Carrega e seleciona a melhor voz em Português do Brasil disponível. */
+        function loadVoices() {
+            if (ptBRVoice && synthesis.getVoices().length > 0) return;
+
+            const voices = synthesis.getVoices();
+            // Tenta encontrar uma voz específica para pt-BR (priorizando Brazil)
+            ptBRVoice = voices.find(voice => voice.lang.startsWith('pt-BR') && voice.name.includes('Brazil')) ||
+                        voices.find(voice => voice.lang === 'pt-BR') ||
+                        voices.find(voice => voice.lang.startsWith('pt-')) ||
+                        null;
+
+            if (!ptBRVoice) {
+                console.warn("Nenhuma voz pt-BR ideal encontrada. Usando a voz padrão.");
+            }
+        }
+
+        // Garante que as vozes sejam carregadas (necessário em alguns navegadores)
+        loadVoices();
+        if (synthesis.onvoiceschanged !== undefined) {
+            synthesis.onvoiceschanged = loadVoices;
+        }
+
+        /**
+         * Extrai o texto completo de uma seção do accordion.
+         */
+        function extractSectionText(contentId) {
+            const contentElement = document.getElementById(contentId);
+            if (!contentElement) return "";
+            
+            // Pega o título principal (data-section-title do botão)
+            const headerButton = document.querySelector(`#${contentId}`).closest('.rounded-xl').querySelector('.accordion-header-button');
+            let text = headerButton.getAttribute('data-section-title') + ". ";
+
+            // Concatena todos os parágrafos e itens de lista, adicionando pausas (ponto final)
+            contentElement.querySelectorAll('p, li, h3').forEach(el => {
+                text += el.textContent + ". ";
+            });
+            return text.trim();
+        }
+
+        /**
+         * Usa o Web Speech API nativo do navegador para ler o texto.
+         */
+        function speakText(textToSpeak, button) {
+            if (!synthesis) {
+                // Em vez de alert(), usa uma mensagem na UI ou no console
+                console.error("Seu navegador não suporta a Web Speech API.");
+                button.querySelector('.tts-text').textContent = 'API de Voz Indisponível';
+                setTimeout(() => {
+                    button.querySelector('.tts-text').textContent = 'Ouvir Seção';
+                    button.disabled = false;
+                }, 3000);
+                return;
+            }
+
+            // Se estiver falando, para a fala
+            if (synthesis.speaking) {
+                synthesis.cancel();
+                button.querySelector('.tts-text').textContent = 'Ouvir Seção';
+                button.disabled = false;
+                return; 
+            }
+
+            button.disabled = true;
+            const originalText = button.querySelector('.tts-text').textContent;
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 1.0; // Velocidade de leitura normal
+
+            if (ptBRVoice) {
+                utterance.voice = ptBRVoice;
+            }
+
+            // Atualiza o estado visual
+            button.querySelector('.tts-text').textContent = ' Lendo...';
+            
+            utterance.onend = () => {
+                button.querySelector('.tts-text').textContent = originalText;
+                button.disabled = false;
+            };
+
+            utterance.onerror = (e) => {
+                console.error('SpeechSynthesis Utterance Error:', e);
+                button.querySelector('.tts-text').textContent = ' Erro na leitura';
+                setTimeout(() => {
+                    button.querySelector('.tts-text').textContent = originalText;
+                    button.disabled = false;
+                }, 3000);
+            };
+
+            synthesis.speak(utterance);
+        }
+
+
+        // --- LÓGICA DO ACCORDION E EVENT LISTENERS ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const headerButtons = document.querySelectorAll('.accordion-header-button');
+            const ttsButtons = document.querySelectorAll('.tts-button');
+
+            // 1. Configuração do Accordion
+            headerButtons.forEach(button => {
+                const content = document.getElementById(button.getAttribute('aria-controls'));
+                const icon = button.querySelector('svg');
+
+                const toggleAccordion = () => {
+                    const isOpen = button.getAttribute('aria-expanded') === 'true';
+
+                    // Fecha todos os outros painéis (comportamento "sanfona" de fechar os outros)
+                    headerButtons.forEach(h => {
+                        if (h !== button) {
+                            const otherContent = document.getElementById(h.getAttribute('aria-controls'));
+                            const otherIcon = h.querySelector('svg');
+                            h.setAttribute('aria-expanded', 'false');
+                            otherContent.classList.remove('open');
+                            otherIcon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Alterna o estado do painel clicado
+                    if (isOpen) {
+                        button.setAttribute('aria-expanded', 'false');
+                        content.classList.remove('open');
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        button.setAttribute('aria-expanded', 'true');
+                        content.classList.add('open');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                };
+                
+                button.addEventListener('click', toggleAccordion);
+
+                // Adiciona o listener para a tecla ENTER e SPACE para acessibilidade por teclado
+                button.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleAccordion();
+                    }
+                });
+            });
+
+            // 2. Configuração dos Botões TTS
+            ttsButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Se o TTS estiver ativo, cancela e reativa o botão (já tratado na função speakText)
+                    if (synthesis.speaking) {
+                        synthesis.cancel();
+                        return;
+                    }
+                    
+                    const targetId = button.getAttribute('data-target-id');
+                    const text = extractSectionText(targetId);
+                    if (text) {
+                        speakText(text, button);
+                    } else {
+                        console.error("Não foi possível extrair texto para TTS.");
+                        button.disabled = false;
+                    }
+                });
+            });
+            
+            // Tenta carregar as vozes novamente por segurança
+            loadVoices(); 
+        });
+    </script>
+
+</body>
+</html>

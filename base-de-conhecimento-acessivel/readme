@@ -1,0 +1,35 @@
+Base de Conhecimento sobre Acessibilidade
+
+Este projeto é uma Base de Conhecimento Interativa focada nos principais pilares da acessibilidade, oferecendo informações essenciais sobre inclusão digital e física.
+
+O design foi cuidadosamente elaborado para ser vibrante e, ao mesmo tempo, totalmente acessível, seguindo princípios de alto contraste e navegação simplificada.
+
+🚀 Funcionalidades Principais
+
+Design Responsivo: Layout totalmente adaptável para desktops, tablets e smartphones (graças ao Tailwind CSS).
+
+Alto Contraste: Uso de uma paleta de cores fortes (Azul Real, Esmeralda e Amarelo Destaque) para garantir excelente legibilidade para usuários com baixa visão.
+
+Navegação por Sanfona (Accordion): Permite organizar o conteúdo em seções colapsáveis, facilitando o foco do usuário.
+
+Leitura de Texto (TTS - Text-to-Speech): Implementado através da Web Speech API nativa do navegador, garantindo a leitura em Português (pt-BR) de cada seção com alta confiabilidade, crucial para usuários com deficiência visual ou dificuldades de leitura.
+
+🎤 Como usar a Leitura de Voz (TTS)
+
+A funcionalidade de voz foi simplificada para funcionar de forma imediata:
+
+Encontre o Botão: Ao lado do título de cada seção (1, 2, 3 e 4), há um botão verde-esmeralda com o ícone de alto-falante, rotulado "Ouvir Seção".
+
+Iniciar: Clique no botão. O navegador começará a ler o título e o conteúdo completo da seção.
+
+Parar: Para interromper a leitura a qualquer momento, basta clicar novamente no mesmo botão. Ele voltará automaticamente ao estado "Ouvir Seção".
+
+♿ Acessibilidade e Padrões
+
+O projeto foi construído com foco nos seguintes padrões de acessibilidade:
+
+Focabilidade: Todos os elementos interativos (botões e headers da sanfona) podem ser acessados e ativados usando apenas o teclado (teclas Tab e Enter).
+
+ARIA: Uso de atributos aria-expanded e aria-controls para que leitores de tela entendam o estado e a funcionalidade de cada painel do accordion.
+
+Contraste: A relação de contraste entre o texto e o fundo (principalmente no cabeçalho e nos botões) excede os requisitos mínimos do WCAG (Web Content Accessibility Guidelines).
